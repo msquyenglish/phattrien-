@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hành Trình Phiên Bản Mới — Rèn Luyện Thân · Tâm · Trí</title>
+
+  <!-- Google Fonts: Inter (hỗ trợ đầy đủ tiếng Việt) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F8F7F4',
+            surface: '#FFFFFF',
+            ink: '#2D3748',
+            muted: '#64748B',
+            sage: {
+              50: '#F2F6F3',
+              100: '#E3ECE6',
+              200: '#C8D9CE',
+              300: '#A3BFAF',
+              400: '#7C9885',
+              500: '#5E7A67',
+              600: '#496151',
+            },
+            sand: {
+              50: '#FAF8F5',
+              100: '#F2EDE4',
+              200: '#E5DDD0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tùy chỉnh cuộn và hiệu ứng chuyển động dịu nhẹ */
+    html {
+      scroll-behavior: smooth;
+      background-color: #F8F7F4;
+      color: #2D3748;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ẩn thanh cuộn ngang không cần thiết */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Vòng tròn thở bụng mượt mà */
+    .breath-circle {
+      transition-property: transform, background-color, box-shadow;
+      transition-timing-function: ease-in-out;
+    }
+
+    /* Hiệu ứng xuất hiện nhẹ cho từng tab */
+    @keyframes fadeInSoft {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-soft {
+      animation: fadeInSoft 0.28s ease-out forwards;
+    }
+
+    /* Tùy chỉnh textarea tự giãn mượt */
+    textarea {
+      resize: vertical;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink min-h-screen flex flex-col md:flex-row selection:bg-sage-200 selection:text-ink">
+
+  <!-- ==================== SIDEBAR (DESKTOP) ==================== -->
+  <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-white border-r border-sand-200 fixed inset-y-0 left-0 z-30">
+    <!-- Logo & Tiêu đề -->
+    <div class="p-6 border-b border-sand-100">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-600 flex items-center justify-center shrink-0">
+          <!-- Biểu tượng mầm lá bình an -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0C12 8.5 8.5 5 4 5c0 4.5 3.5 8 8 8zm0 0c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-semibold text-base text-ink leading-tight">Hành Trình<br>Phiên Bản Mới</h1>
+        </div>
+      </div>
+      <p class="text-xs text-muted mt-3 leading-relaxed">Rèn luyện Thân · Tâm · Trí<br>Chậm rãi, kiên nhẫn, không phán xét.</p>
+    </div>
+
+    <!-- Menu điều hướng Desktop -->
+    <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto" id="desktop-nav">
+      <!-- Render bằng JS -->
+    </nav>
+
+    <!-- Trạng thái lưu tự động -->
+    <div class="p-4 border-t border-sand-100 bg-sand-50/60">
+      <div class="flex items-center gap-2 text-xs text-muted">
+        <span class="w-2 h-2 rounded-full bg-sage-400 inline-block"></span>
+        <span id="sidebar-save-status">Dữ liệu lưu tự động trên máy</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== HEADER (MOBILE) ==================== -->
+  <header class="md:hidden sticky top-0 z-30 bg-cream/95 backdrop-blur-sm border-b border-sand-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0C12 8.5 8.5 5 4 5c0 4.5 3.5 8 8 8zm0 0c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8z" />
+        </svg>
+      </div>
+      <span class="font-semibold text-sm text-ink">Hành Trình Phiên Bản Mới</span>
+    </div>
+    <span id="mobile-save-status" class="text-[11px] text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full">Đã lưu</span>
+  </header>
+
+  <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+  <main class="flex-1 md:ml-64 lg:ml-72 pb-24 md:pb-12 min-h-screen">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8" id="app-content">
+      <!-- Nội dung từng trang sẽ được render tại đây -->
+    </div>
+  </main>
+
+  <!-- ==================== BOTTOM NAV (MOBILE) ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-sand-200 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.03)]" id="mobile-nav">
+    <!-- Render bằng JS -->
+  </nav>
+
+  <!-- ==================== TOAST THÔNG BÁO ==================== -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 z-50 pointer-events-none flex flex-col gap-2 items-end"></div>
+
+  <!-- ==================== INPUT ẨN ĐỂ IMPORT JSON ==================== -->
+  <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" />
+
+  <!-- ==================== SCRIPT ỨNG DỤNG ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. HẰNG SỐ & DỮ LIỆU CẤU HÌNH
+     *************************************************************************/
+    const STORAGE_KEY = 'hanh_trinh_phien_ban_moi_v1';
+
+    // Danh sách 5 mục điều hướng
+    const NAV_ITEMS = [
+      {
+        id: 'today',
+        label: 'Hôm Nay',
+        shortLabel: 'Hôm Nay',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>`
+      },
+      {
+        id: 'habits',
+        label: 'Thói Quen',
+        shortLabel: 'Thói Quen',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+      },
+      {
+        id: 'calm',
+        label: 'Trạm Bình An',
+        shortLabel: 'Bình An',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>`
+      },
+      {
+        id: 'books',
+        label: 'Tủ Sách & Tư Duy',
+        shortLabel: 'Tủ Sách',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>`
+      },
+      {
+        id: 'journal',
+        label: 'Nhật Ký & Hành Trình',
+        shortLabel: 'Hành Trình',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+      }
+    ];
+
+    // Gợi ý theo 3 giai đoạn lộ trình
+    const PHASE_INFO = {
+      month1: {
+        title: 'Tháng 1 — Nền tảng & Không Phản Ứng',
+        morning: 'Thiền Khẳng định tích cực',
+        evening: 'Thiền Khẳng định tích cực',
+        focus: 'Tập trung thực hành nhuần nhuyễn "Không Phản Ứng", hít thở bụng và thư giãn căng chùng cơ mỗi ngày.'
+      },
+      month2: {
+        title: 'Tháng 2 — Chuyển hóa & Dấn bước',
+        morning: 'Thiền Khẳng định tích cực',
+        evening: 'Thiền Căn phòng màu trắng',
+        focus: 'Khi đã có sự tự tin từ các chiến thắng nhỏ, bắt đầu dấn lên áp dụng "Khuyến Khích Cường Độ".'
+      },
+      month3: {
+        title: 'Tháng 3+ — Xây dựng con người mới',
+        morning: 'Thiền Căn phòng màu trắng',
+        evening: 'Thiền Khung tranh kỳ diệu',
+        focus: 'Tích lũy kiến thức, sống đúng với phiên bản mới tự do và củng cố niềm tin bền vững cho tiềm thức.'
+      }
+    };
+
+    // 9 Câu hỏi tự vấn chia theo 3 buổi
+    const QUESTIONS = {
+      morning: [
+        {
+          id: 'q1',
+          tag: 'Nền tảng Thân',
+          text: 'Sáng nay mình đã uống nước ấm, phơi nắng (6h–9h), đi bộ và thiền đúng giai đoạn chưa?',
+          placeholder: 'Ghi nhận nhẹ nhàng những gì mình đã làm sáng nay...'
+        },
+        {
+          id: 'q2',
+          tag: 'Phá bỏ tư duy né tránh',
+          text: 'Có việc gì mình đang muốn trì hoãn vì sợ cảm giác khó chịu/triệu chứng? Mình chọn 1 hành động nhỏ nào hôm nay để chủ động "phơi nhiễm, tháo bom" (không đợi ổn rồi mới làm)?',
+          placeholder: 'Ví dụ: Hôm nay mình sẽ chủ động đi ra ngoài 15 phút dù hơi hồi hộp...'
+        },
+        {
+          id: 'q3',
+          tag: 'Phân định 3 việc (Chấp nhận vô thường)',
+          text: 'Đâu là "Việc của mình" cần tập trung, và đâu là "Việc của người khác" / "Việc của Trời" cần buông tay?',
+          placeholder: 'Việc của mình: ... | Việc cần buông tay: ...'
+        }
+      ],
+      day: [
+        {
+          id: 'q4',
+          tag: 'Kiểm tra hơi thở & sự kiểm soát',
+          text: 'Ngay lúc này mình đang thở ngực hay thở bụng? Có đang săm soi cơ thể hay suy diễn quá mức không?',
+          placeholder: 'Dừng lại 10 giây, đặt tay lên bụng và ghi lại cảm nhận...'
+        },
+        {
+          id: 'q5',
+          tag: 'Quan sát & Giao tiếp tiềm thức',
+          text: 'Khi cảm giác khó chịu đến, mình đã chuyển từ "lý giải" sang "cảm nhận & chấp nhận hoàn toàn" chưa? Mình đã áp dụng đúng sắc thái cảm xúc nào (Điềm tĩnh / Thản nhiên / Mạnh mẽ bất cần)?',
+          placeholder: 'Ghi lại khoảnh khắc bạn quan sát thay vì chống đối...'
+        },
+        {
+          id: 'q6',
+          tag: 'Ngắt dòng suy nghĩ thừa (Trí)',
+          text: 'Có đang bị cuốn vào suy nghĩ rối rắm hay mạng xã hội tiêu cực? Mình có thể quay về hiện tại bằng hơi thở hoặc việc tay chân nào (dọn dẹp, nấu ăn...)?',
+          placeholder: 'Hoạt động thực tế giúp mình neo về hiện tại lúc này...'
+        }
+      ],
+      evening: [
+        {
+          id: 'q7',
+          tag: 'Hòa giải & Bao dung (Tâm)',
+          text: 'Hôm nay trong lòng có giữ bực dọc, sân si, oán trách hay khắt khe với ai/chính mình không? Mình có thể nhìn cả mình và họ như "tác phẩm đang hoàn thiện" để tha thứ không?',
+          placeholder: 'Viết ra để xả bỏ, không mang năng lượng chiến đấu vào giấc ngủ...'
+        },
+        {
+          id: 'q8',
+          tag: 'Buông bỏ tâm nôn nóng',
+          text: 'Hôm nay có sốt ruột khi tiến trình diễn ra "zig-zag" không? Nhắc bản thân rằng thay đổi con người cũ cần thời gian (3 tháng – 1 năm).',
+          placeholder: 'Một lời nhắn nhủ kiên nhẫn gửi tới chính mình...'
+        },
+        {
+          id: 'q9',
+          tag: 'Tín hiệu chiến thắng cho tiềm thức',
+          text: 'Ghi nhận ít nhất 1 khoảnh khắc (dù rất nhỏ) hôm nay mình đã sống đúng với phiên bản mới.',
+          placeholder: 'Hôm nay mình tự hào vì đã bình tĩnh đi qua / dám làm...'
+        }
+      ]
+    };
+
+    // Danh sách 8 thói quen Thân - Tâm - Trí
+    const HABITS_LIST = [
+      { id: 'water', group: 'Thân', label: 'Uống đủ 1 – 1.2L nước ấm, uống chậm rãi cảm nhận' },
+      { id: 'sun', group: 'Thân', label: 'Phơi nắng 15–20 phút (6h–9h sáng hoặc 16h–17h chiều)' },
+      { id: 'walk', group: 'Thân', label: 'Đi bộ ngoài trời', hasWalkGoal: true },
+      { id: 'breath', group: 'Thân', label: 'Tập thở bụng & giãn cơ (1 lần/ngày + nhắc thở bụng tự nhiên)' },
+      { id: 'diet', group: 'Thân', label: 'Ăn nhiều rau xanh, củ quả tươi & 1 hũ sữa chua' },
+      { id: 'relax', group: 'Tâm', label: 'Dành 30–60 phút thư giãn hoàn toàn (không làm gì cả)' },
+      { id: 'read', group: 'Trí', label: 'Đọc sách chính thống / nghe nội dung tích cực' },
+      { id: 'sleep', group: 'Trí', label: 'Hạn chế mạng xã hội, bỏ điện thoại 1h trước ngủ & ngủ trước 23h' }
+    ];
+
+    // 3 Sắc thái giao tiếp tiềm thức
+    const ATTITUDE_CARDS = [
+      {
+        id: 'non_react',
+        title: 'Không Phản Ứng',
+        emotion: 'Điềm tĩnh',
+        badgeClass: 'bg-sage-100 text-sage-600',
+        quote: '“Cơ thể chỉ đang phản ứng đúng chức năng của nó, không sao cả. Cứ để nó diễn tiến, mình không làm gì cả.”',
+        tip: 'Thả lỏng vai, hạ nhịp thở xuống bụng. Đừng cố xua đuổi, chỉ đứng bên cạnh quan sát như xem một đám mây trôi qua.'
+      },
+      {
+        id: 'distract',
+        title: 'Đánh Lạc Hướng',
+        emotion: 'Thản nhiên, hơi lươn lẹo',
+        badgeClass: 'bg-amber-50 text-amber-700',
+        quote: '“À, lại đến thăm đấy à? Kệ bạn nhé, mình đi nấu ăn / dọn dẹp / làm việc tay chân đây.”',
+        tip: 'Chuyển sự chú ý sang một việc thực tế bằng tay chân. Thái độ càng nhẹ tênh, tiềm thức càng nhanh hiểu là không có nguy hiểm.'
+      },
+      {
+        id: 'encourage',
+        title: 'Khuyến Khích Cường Độ',
+        emotion: 'Cứng rắn, mạnh mẽ, bất cần, lỳ lợm',
+        badgeClass: 'bg-slate-200 text-slate-700',
+        quote: '“Cứ mạnh lên nữa đi! Cho tôi xem hết khả năng đi. Tôi sẵn sàng trải qua cảm giác không chắc chắn này.”',
+        tip: 'Dùng khi bạn đã vững vàng hơn. Không né tránh, chủ động mở cửa đón nhận để gửi tín hiệu mạnh mẽ ngược lại cho tiềm thức.'
+      }
+    ];
+
+    // 6 Cuốn sách nền tảng
+    const BOOKS_LIST = [
+      { id: 'b1', title: 'Tư duy tích cực thay đổi cuộc sống', author: 'Kiến thức nền tảng' },
+      { id: 'b2', title: 'Cách sống', author: 'Inamori Kazuo' },
+      { id: 'b3', title: 'Yêu những điều không hoàn hảo', author: 'Hae Min' },
+      { id: 'b4', title: 'Sức mạnh của tiềm thức', author: 'Joseph Murphy' },
+      { id: 'b5', title: 'Thoát khỏi bẫy nhận thức', author: 'Tâm lý học ứng dụng' },
+      { id: 'b6', title: 'Người nam châm', author: 'Jack Canfield' }
+    ];
+
+    // 2 Hiểu lầm cần tránh
+    const MISCONCEPTIONS = [
+      {
+        id: 'm1',
+        title: 'Hiểu lầm 1: Hồi phục là làm sao để triệu chứng không xuất hiện nữa',
+        wrong: 'Tránh né các tình huống có thể gây triệu chứng (không dám đi xa, sợ nơi đông người...) và hoang mang mỗi khi giai đoạn zig-zag quay lại.',
+        right: 'Hồi phục là quá trình ĐỐI DIỆN và đi xuyên qua cảm giác khó chịu. Mỗi lần triệu chứng xuất hiện là một cơ hội để "phơi nhiễm, tháo bom", lặp đi lặp lại để tiềm thức hiểu rằng hoàn cảnh này hoàn toàn an toàn.'
+      },
+      {
+        id: 'm2',
+        title: 'Hiểu lầm 2: Phải đợi cảm thấy "ổn" và dũng cảm rồi mới bắt đầu hành động',
+        wrong: 'Chờ đợi một ngày nào đó bản thân tự dưng hết sợ, phiên bản mới tự rơi xuống rồi mới dám đối diện và sống bình thường.',
+        right: 'Bạn trở thành phiên bản mới XỨNG ĐÁNG với cuộc sống tự do chính nhờ việc dám chịu khó, dám bước đi ngay cả khi còn thấy không chắc chắn. Hành động trước sẽ tạo ra bản lĩnh, không phải ngược lại.'
+      }
+    ];
+
+    /*************************************************************************
+     * 2. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ (LOCALSTORAGE)
+     *************************************************************************/
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateVN(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    // Dữ liệu mặc định
+    function getDefaultData() {
+      return {
+        phase: 'month1',
+        walkGoal: 30,
+        entries: {}, // { 'YYYY-MM-DD': { answers: {q1: ''...}, mood: '', habits: {water: true...} } }
+        books: {},   // { 'b1': { status: 'unread'|'reading'|'done', note: '' } }
+      };
+    }
+
+    // Tải dữ liệu an toàn
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultData();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultData(),
+          ...parsed,
+          entries: parsed.entries || {},
+          books: parsed.books || {}
+        };
+      } catch (err) {
+        console.error('Lỗi đọc dữ liệu localStorage:', err);
+        return getDefaultData();
+      }
+    }
+
+    // Lưu dữ liệu an toàn
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        updateSaveIndicator('Đã tự động lưu');
+      } catch (err) {
+        console.error('Lỗi lưu dữ liệu localStorage:', err);
+        showToast('Không thể lưu dữ liệu vào trình duyệt.', 'warn');
+      }
+    }
+
+    function updateSaveIndicator(text) {
+      const desk = document.getElementById('sidebar-save-status');
+      const mob = document.getElementById('mobile-save-status');
+      if (desk) desk.textContent = text;
+      if (mob) mob.textContent = text === 'Đã tự động lưu' ? 'Đã lưu' : text;
+    }
+
+    // Lấy hoặc khởi tạo bản ghi cho 1 ngày
+    function getDayEntry(dateStr) {
+      if (!appData.entries[dateStr]) {
+        appData.entries[dateStr] = {
+          answers: {},
+          mood: '',
+          habits: {}
+        };
+      }
+      return appData.entries[dateStr];
+    }
+
+    // Trạng thái giao diện hiện tại
+    let appData = loadData();
+    let currentView = 'today';
+    let selectedDate = getTodayStr();
+    let currentTodayTab = 'morning'; // 'morning' | 'day' | 'evening'
+    let selectedAttitude = 'non_react';
+    let journalFilter = 'all'; // 'all' | 'wins'
+    let openAccordions = { m1: true, m2: false };
+
+    // Biến cho bài tập Thở Bụng
+    let breathState = {
+      running: false,
+      preset: '4-2-6', // inhale-hold-exhale
+      phase: 'ready', // ready | inhale | hold | exhale
+      secondsLeft: 0,
+      cycles: 0,
+      timerId: null
+    };
+
+    /*************************************************************************
+     * 3. TIỆN ÍCH HIỂN THỊ (TOAST, ESCAPE HTML)
+     *************************************************************************/
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-ink text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg fade-in-soft pointer-events-auto';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    /*************************************************************************
+     * 4. RENDER THANH ĐIỀU HƯỚNG
+     *************************************************************************/
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      desktopNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = currentView === item.id;
+        return `
+          <button
+            onclick="switchView('${item.id}')"
+            class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all ${
+              active
+                ? 'bg-sage-100 text-sage-600 shadow-sm'
+                : 'text-muted hover:bg-sand-50 hover:text-ink'
+            }"
+          >
+            ${item.icon}
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      mobileNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = currentView === item.id;
+        return `
+          <button
+            onclick="switchView('${item.id}')"
+            class="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl min-w-[60px] transition-colors ${
+              active ? 'text-sage-600 bg-sage-50' : 'text-muted'
+            }"
+          >
+            ${item.icon}
+            <span class="text-[10px] mt-1 font-medium">${item.shortLabel}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchView(viewId) {
+      // Dừng bộ đếm thở nếu rời khỏi Trạm Bình An
+      if (currentView === 'calm' && viewId !== 'calm' && breathState.running) {
+        stopBreathing();
+      }
+      currentView = viewId;
+      renderNavigation();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentView() {
+      const container = document.getElementById('app-content');
+      if (currentView === 'today') container.innerHTML = renderTodayView();
+      else if (currentView === 'habits') container.innerHTML = renderHabitsView();
+      else if (currentView === 'calm') container.innerHTML = renderCalmView();
+      else if (currentView === 'books') container.innerHTML = renderBooksView();
+      else if (currentView === 'journal') container.innerHTML = renderJournalView();
+    }
+
+    /*************************************************************************
+     * 5. MỤC 1: HÔM NAY (TỰ VẤN HÀNG NGÀY)
+     *************************************************************************/
+    function renderTodayView() {
+      const entry = getDayEntry(selectedDate);
+      const phase = PHASE_INFO[appData.phase] || PHASE_INFO.month1;
+      const questions = QUESTIONS[currentTodayTab];
+
+      const tabs = [
+        { id: 'morning', label: 'Buổi Sáng', sub: 'Định vị' },
+        { id: 'day', label: 'Trong Ngày', sub: 'Ngắt mạch cũ' },
+        { id: 'evening', label: 'Buổi Tối', sub: 'Chuyển hóa' }
+      ];
+
+      const moods = [
+        { id: 'gentle', label: 'Nhẹ nhàng', emoji: '🌿' },
+        { id: 'normal', label: 'Bình thường', emoji: '☁️' },
+        { id: 'zigzag', label: 'Hơi zig-zag — vẫn ổn thôi', emoji: '🌊' }
+      ];
+
+      return `
+        <div class="space-y-6 fade-in-soft">
+          <!-- Tiêu đề & Bộ chọn ngày + giai đoạn -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-sage-500">Tự vấn hàng ngày</p>
+              <h2 class="text-2xl font-semibold text-ink mt-1">Hôm Nay Của Mình</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center bg-white border border-sand-200 rounded-xl px-2 py-1.5 shadow-sm">
+                <button onclick="changeDate(-1)" class="p-1 text-muted hover:text-ink rounded-lg" title="Ngày trước">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+                </button>
+                <input
+                  type="date"
+                  value="${selectedDate}"
+                  onchange="onDateChange(this.value)"
+                  class="text-sm font-medium text-ink bg-transparent px-2 focus:outline-none cursor-pointer"
+                />
+                <button onclick="changeDate(1)" class="p-1 text-muted hover:text-ink rounded-lg" title="Ngày sau">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                </button>
+              </div>
+
+              <select
+                onchange="onPhaseChange(this.value)"
+                class="bg-white border border-sand-200 rounded-xl px-3 py-2 text-sm font-medium text-sage-600 shadow-sm focus:outline-none focus:ring-2 focus:ring-sage-200 cursor-pointer"
+              >
+                <option value="month1" ${appData.phase === 'month1' ? 'selected' : ''}>Lộ trình: Tháng 1</option>
+                <option value="month2" ${appData.phase === 'month2' ? 'selected' : ''}>Lộ trình: Tháng 2</option>
+                <option value="month3" ${appData.phase === 'month3' ? 'selected' : ''}>Lộ trình: Tháng 3+</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Thẻ gợi ý lộ trình thiền -->
+          <div class="bg-sage-50/90 border border-sage-200/70 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold text-sage-600">${phase.title}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5 text-xs sm:text-sm text-ink">
+                  <div class="bg-white/80 rounded-xl px-3 py-2 border border-sage-100">
+                    <span class="text-muted">☀️ Sáng:</span> <span class="font-medium">${phase.morning}</span>
+                  </div>
+                  <div class="bg-white/80 rounded-xl px-3 py-2 border border-sage-100">
+                    <span class="text-muted">🌙 Tối:</span> <span class="font-medium">${phase.evening}</span>
+                  </div>
+                </div>
+                <p class="text-xs text-muted mt-2.5 leading-relaxed">${phase.focus}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thông điệp nhẹ nhàng không cầu toàn -->
+          <div class="bg-sand-50 border border-sand-200/80 rounded-2xl px-4 py-3.5 flex items-start gap-3">
+            <span class="text-lg leading-none mt-0.5">🌱</span>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              <strong class="text-ink font-medium">Không cầu toàn:</strong> Chỉ cần chọn trả lời 3–5 câu chạm nhất hôm nay. Quan sát nhẹ nhàng, không phán xét.
+            </p>
+          </div>
+
+          <!-- 3 Tab Buổi Sáng / Trong Ngày / Buổi Tối -->
+          <div class="grid grid-cols-3 gap-2 bg-sand-100/80 p-1.5 rounded-2xl">
+            ${tabs.map(t => {
+              const active = currentTodayTab === t.id;
+              return `
+                <button
+                  onclick="switchTodayTab('${t.id}')"
+                  class="py-2.5 px-2 rounded-xl text-center transition-all ${
+                    active
+                      ? 'bg-white text-sage-600 shadow-sm font-semibold'
+                      : 'text-muted hover:text-ink font-medium'
+                  }"
+                >
+                  <div class="text-xs sm:text-sm">${t.label}</div>
+                  <div class="text-[10px] sm:text-xs opacity-75 font-normal mt-0.5">${t.sub}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Danh sách câu hỏi của tab hiện tại -->
+          <div class="space-y-4">
+            ${questions.map((q, idx) => {
+              const val = entry.answers[q.id] || '';
+              return `
+                <div class="bg-white border border-sand-200/80 rounded-2xl p-4 sm:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-sage-50 text-sage-600 border border-sage-100">
+                      ${q.tag}
+                    </span>
+                  </div>
+                  <label for="input-${q.id}" class="block text-sm sm:text-[15px] font-medium text-ink leading-relaxed mb-3">
+                    ${q.text}
+                  </label>
+                  <textarea
+                    id="input-${q.id}"
+                    rows="3"
+                    oninput="onAnswerInput('${q.id}', this.value)"
+                    placeholder="${q.placeholder}"
+                    class="w-full bg-cream/70 border border-sand-200 rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:bg-white focus:border-sage-400 focus:ring-2 focus:ring-sage-100 transition-all"
+                  >${escapeHTML(val)}</textarea>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Đánh giá trạng thái cuối ngày -->
+          <div class="bg-white border border-sand-200/80 rounded-2xl p-5">
+            <h3 class="text-sm font-semibold text-ink mb-1">Ghi nhận trạng thái hôm nay</h3>
+            <p class="text-xs text-muted mb-3.5">Mọi trạng thái đều bình thường trên hành trình hồi phục — chỉ cần ghi nhận không phán xét.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${moods.map(m => {
+                const selected = entry.mood === m.id;
+                return `
+                  <button
+                    onclick="onMoodSelect('${m.id}')"
+                    class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl border text-sm font-medium transition-all ${
+                      selected
+                        ? 'bg-sage-50 border-sage-400 text-sage-600 shadow-sm'
+                        : 'bg-cream/50 border-sand-200 text-muted hover:bg-sand-50 hover:text-ink'
+                    }"
+                  >
+                    <span>${m.emoji}</span>
+                    <span>${m.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeDate(delta) {
+      const d = new Date(selectedDate + 'T00:00:00');
+      d.setDate(d.getDate() + delta);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      selectedDate = `${y}-${m}-${day}`;
+      renderCurrentView();
+    }
+
+    function onDateChange(val) {
+      if (!val) return;
+      selectedDate = val;
+      renderCurrentView();
+    }
+
+    function onPhaseChange(val) {
+      appData.phase = val;
+      saveData();
+      renderCurrentView();
+      showToast('Đã cập nhật giai đoạn lộ trình');
+    }
+
+    function switchTodayTab(tabId) {
+      currentTodayTab = tabId;
+      renderCurrentView();
+    }
+
+    function onAnswerInput(qId, value) {
+      const entry = getDayEntry(selectedDate);
+      entry.answers[qId] = value;
+      saveData();
+    }
+
+    function onMoodSelect(moodId) {
+      const entry = getDayEntry(selectedDate);
+      entry.mood = entry.mood === moodId ? '' : moodId;
+      saveData();
+      renderCurrentView();
+    }
+
+    /*************************************************************************
+     * 6. MỤC 2: THÓI QUEN THÂN - TÂM - TRÍ
+     *************************************************************************/
+    function renderHabitsView() {
+      const entry = getDayEntry(selectedDate);
+      const completedCount = HABITS_LIST.filter(h => entry.habits[h.id]).length;
+      const total = HABITS_LIST.length;
+      const percent = Math.round((completedCount / total) * 100);
+
+      let encourageText = 'Bắt đầu từ một thói quen nhỏ nhất hôm nay nhé.';
+      if (completedCount >= 1 && completedCount <= 3) encourageText = 'Khởi đầu thật nhẹ nhàng — mỗi bước nhỏ đều gửi tín hiệu tốt cho cơ thể.';
+      else if (completedCount >= 4 && completedCount <= 6) encourageText = 'Tuyệt vời! Bạn đang chăm sóc Thân – Tâm – Trí rất đều đặn.';
+      else if (completedCount >= 7) encourageText = 'Rất đáng trân trọng! Bạn đang nuôi dưỡng phiên bản mới mỗi ngày.';
+
+      const groups = ['Thân', 'Tâm', 'Trí'];
+
+      return `
+        <div class="space-y-6 fade-in-soft">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-sage-500">Chăm sóc nền tảng</p>
+              <h2 class="text-2xl font-semibold text-ink mt-1">Thói Quen Thân · Tâm · Trí</h2>
+            </div>
+
+            <div class="flex items-center bg-white border border-sand-200 rounded-xl px-2 py-1.5 shadow-sm self-start sm:self-auto">
+              <button onclick="changeDate(-1)" class="p-1 text-muted hover:text-ink rounded-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+              </button>
+              <input
+                type="date"
+                value="${selectedDate}"
+                onchange="onDateChange(this.value)"
+                class="text-sm font-medium text-ink bg-transparent px-2 focus:outline-none cursor-pointer"
+              />
+              <button onclick="changeDate(1)" class="p-1 text-muted hover:text-ink rounded-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thanh tiến độ mềm mại -->
+          <div class="bg-white border border-sand-200/80 rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-semibold text-ink">Nhịp điệu hôm nay (${formatDateVN(selectedDate)})</span>
+              <span class="text-sm font-semibold text-sage-600">${completedCount}/${total} thói quen</span>
+            </div>
+            <div class="w-full h-3 bg-sage-50 rounded-full overflow-hidden border border-sage-100">
+              <div
+                class="h-full bg-sage-400 rounded-full transition-all duration-500"
+                style="width: ${percent}%"
+              ></div>
+            </div>
+            <p class="text-xs text-muted mt-3">${encourageText}</p>
+          </div>
+
+          <!-- Danh sách thói quen chia theo Thân / Tâm / Trí -->
+          <div class="space-y-5">
+            ${groups.map(group => {
+              const items = HABITS_LIST.filter(h => h.group === group);
+              return `
+                <div class="space-y-2.5">
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-sage-600 px-1">${group}</h3>
+                  <div class="bg-white border border-sand-200/80 rounded-2xl divide-y divide-sand-100 overflow-hidden">
+                    ${items.map(item => {
+                      const checked = !!entry.habits[item.id];
+                      return `
+                        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-cream/40 transition-colors">
+                          <label class="flex items-start gap-3.5 cursor-pointer flex-1">
+                            <input
+                              type="checkbox"
+                              ${checked ? 'checked' : ''}
+                              onchange="toggleHabit('${item.id}')"
+                              class="mt-0.5 w-5 h-5 rounded-md border-sand-200 text-sage-500 focus:ring-sage-200 accent-[#5E7A67] cursor-pointer shrink-0"
+                            />
+                            <span class="text-sm leading-relaxed ${checked ? 'text-muted line-through decoration-sage-300' : 'text-ink'}">
+                              ${item.label}${item.hasWalkGoal ? ` (${appData.walkGoal} phút)` : ''}
+                            </span>
+                          </label>
+
+                          ${item.hasWalkGoal ? `
+                            <div class="flex items-center gap-1.5 pl-8 sm:pl-0">
+                              <span class="text-xs text-muted mr-1">Mục tiêu:</span>
+                              ${[30, 40, 50, 60].map(mins => `
+                                <button
+                                  onclick="setWalkGoal(${mins})"
+                                  class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                                    appData.walkGoal === mins
+                                      ? 'bg-sage-500 text-white'
+                                      : 'bg-sand-100 text-muted hover:bg-sand-200'
+                                  }"
+                                >${mins}p</button>
+                              `).join('')}
+                            </div>
+                          ` : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleHabit(habitId) {
+      const entry = getDayEntry(selectedDate);
+      entry.habits[habitId] = !entry.habits[habitId];
+      saveData();
+      renderCurrentView();
+    }
+
+    function setWalkGoal(mins) {
+      appData.walkGoal = mins;
+      saveData();
+      renderCurrentView();
+      showToast(`Đã đặt mục tiêu đi bộ ${mins} phút/ngày`);
+    }
+
+    /*************************************************************************
+     * 7. MỤC 3: TRẠM DỪNG BÌNH AN
+     *************************************************************************/
+    function renderCalmView() {
+      const activeAttitude = ATTITUDE_CARDS.find(a => a.id === selectedAttitude) || ATTITUDE_CARDS[0];
+
+      return `
+        <div class="space-y-6 fade-in-soft">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-wider text-sage-500">Hỗ trợ tức thì</p>
+            <h2 class="text-2xl font-semibold text-ink mt-1">Trạm Dừng Bình An</h2>
+            <p class="text-sm text-muted mt-1">Khi cảm giác khó chịu hay suy nghĩ cũ nổi lên, hãy dừng lại ở đây vài phút.</p>
+          </div>
+
+          <!-- 1. BÀI TẬP THỞ BỤNG TƯƠNG TÁC -->
+          <div class="bg-white border border-sand-200/80 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h3 class="text-base font-semibold text-ink">1. Bài tập Thở Bụng</h3>
+                <p class="text-xs text-muted mt-0.5">Đặt một tay lên bụng, một tay lên ngực. Hít vào để bụng phồng lên, ngực giữ yên.</p>
+              </div>
+              <select
+                id="breath-preset-select"
+                onchange="changeBreathPreset(this.value)"
+                class="bg-cream border border-sand-200 rounded-xl px-3 py-1.5 text-xs font-medium text-ink focus:outline-none self-start sm:self-auto"
+              >
+                <option value="4-2-6" ${breathState.preset === '4-2-6' ? 'selected' : ''}>Nhịp dịu nhẹ (4s - 2s - 6s)</option>
+                <option value="4-0-6" ${breathState.preset === '4-0-6' ? 'selected' : ''}>Nhịp tự nhiên (4s - 0s - 6s)</option>
+                <option value="4-4-4" ${breathState.preset === '4-4-4' ? 'selected' : ''}>Nhịp cân bằng (4s - 4s - 4s)</option>
+              </select>
+            </div>
+
+            <!-- Vòng tròn thở -->
+            <div class="flex flex-col items-center justify-center py-6">
+              <div class="relative w-48 h-48 flex items-center justify-center">
+                <!-- Vòng nền ngoài -->
+                <div class="absolute inset-0 rounded-full bg-sage-50 border border-sage-100"></div>
+                <!-- Vòng tròn động -->
+                <div
+                  id="breath-circle"
+                  class="breath-circle w-28 h-28 rounded-full bg-sage-200/80 flex flex-col items-center justify-center text-center shadow-inner"
+                  style="transform: scale(1); transition-duration: 1s;"
+                >
+                  <span id="breath-phase-text" class="text-sm font-semibold text-sage-600">Sẵn sàng</span>
+                  <span id="breath-timer-text" class="text-2xl font-bold text-ink mt-0.5">—</span>
+                </div>
+              </div>
+
+              <p id="breath-guide-text" class="text-xs sm:text-sm text-muted text-center mt-5 min-h-[20px]">
+                Nhấn "Bắt đầu" và thả lỏng đôi vai của bạn.
+              </p>
+
+              <div class="flex items-center gap-3 mt-5">
+                <button
+                  id="breath-toggle-btn"
+                  onclick="toggleBreathing()"
+                  class="px-6 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium transition-colors shadow-sm"
+                >
+                  ${breathState.running ? 'Tạm dừng' : 'Bắt đầu thở'}
+                </button>
+                <button
+                  onclick="resetBreathing()"
+                  class="px-4 py-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-ink text-sm font-medium transition-colors"
+                >
+                  Đặt lại
+                </button>
+              </div>
+
+              <div class="mt-4 text-xs text-muted">
+                Số chu kỳ đã hoàn thành: <strong id="breath-cycles-count" class="text-sage-600">${breathState.cycles}</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. THẺ CHỌN SẮC THÁI GIAO TIẾP TIỀM THỨC -->
+          <div class="bg-white border border-sand-200/80 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <h3 class="text-base font-semibold text-ink">2. Chọn Sắc Thái Giao Tiếp Tiềm Thức</h3>
+            <p class="text-xs text-muted mt-1 mb-4">Tiềm thức hiểu qua cảm xúc. Hãy chọn phương pháp phù hợp nhất với bạn lúc này:</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+              ${ATTITUDE_CARDS.map(card => {
+                const active = card.id === selectedAttitude;
+                return `
+                  <button
+                    onclick="selectAttitude('${card.id}')"
+                    class="text-left p-3.5 rounded-xl border transition-all ${
+                      active
+                        ? 'bg-sage-50 border-sage-400 shadow-sm'
+                        : 'bg-cream/60 border-sand-200 hover:bg-sand-50'
+                    }"
+                  >
+                    <div class="text-sm font-semibold text-ink">${card.title}</div>
+                    <div class="text-xs text-muted mt-1">${card.emotion}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Chi tiết thẻ đang chọn -->
+            <div class="bg-sand-50 border border-sand-200/80 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center gap-2 mb-2.5">
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full ${activeAttitude.badgeClass}">
+                  Sắc thái: ${activeAttitude.emotion}
+                </span>
+              </div>
+              <p class="text-base sm:text-lg font-medium text-ink leading-relaxed italic">
+                ${activeAttitude.quote}
+              </p>
+              <p class="text-xs sm:text-sm text-muted mt-3 leading-relaxed">
+                💡 ${activeAttitude.tip}
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. LA BÀN 3 VIỆC (SÀNG LỌC LO ÂU NHANH) -->
+          <div class="bg-white border border-sand-200/80 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <h3 class="text-base font-semibold text-ink">3. La Bàn 3 Việc — Sàng Lọc Lo Âu Nhanh</h3>
+            <p class="text-xs text-muted mt-1 mb-4">Gõ nhanh 1 điều đang khiến bạn bận tâm và xem nó thuộc phạm vi nào:</p>
+
+            <input
+              id="compass-input"
+              type="text"
+              placeholder="Ví dụ: Sợ ngày mai bị mệt, lo người khác đánh giá mình..."
+              class="w-full bg-cream/70 border border-sand-200 rounded-xl px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:bg-white focus:border-sage-400 focus:ring-2 focus:ring-sage-100 mb-3"
+            />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button onclick="evaluateCompass('mine')" class="py-2.5 px-3 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-600 text-sm font-medium border border-sage-200 transition-colors">
+                Việc của mình
+              </button>
+              <button onclick="evaluateCompass('others')" class="py-2.5 px-3 rounded-xl bg-sand-50 hover:bg-sand-100 text-ink text-sm font-medium border border-sand-200 transition-colors">
+                Việc của người khác
+              </button>
+              <button onclick="evaluateCompass('heaven')" class="py-2.5 px-3 rounded-xl bg-sand-50 hover:bg-sand-100 text-ink text-sm font-medium border border-sand-200 transition-colors">
+                Việc của Trời
+              </button>
+            </div>
+
+            <div id="compass-result" class="hidden mt-4 p-4 rounded-xl bg-sage-50/70 border border-sage-200 text-sm text-ink leading-relaxed fade-in-soft"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Logic Bài tập Thở Bụng
+    function getBreathDurations() {
+      const [inhale, hold, exhale] = breathState.preset.split('-').map(Number);
+      return { inhale, hold, exhale };
+    }
+
+    function changeBreathPreset(val) {
+      breathState.preset = val;
+      if (breathState.running) {
+        stopBreathing();
+        startBreathing();
+      }
+    }
+
+    function toggleBreathing() {
+      if (breathState.running) stopBreathing();
+      else startBreathing();
+    }
+
+    function startBreathing() {
+      breathState.running = true;
+      const btn = document.getElementById('breath-toggle-btn');
+      if (btn) btn.textContent = 'Tạm dừng';
+      runBreathPhase('inhale');
+    }
+
+    function stopBreathing() {
+      breathState.running = false;
+      clearInterval(breathState.timerId);
+      breathState.timerId = null;
+      const btn = document.getElementById('breath-toggle-btn');
+      if (btn) btn.textContent = 'Tiếp tục thở';
+    }
+
+    function resetBreathing() {
+      stopBreathing();
+      breathState.cycles = 0;
+      breathState.phase = 'ready';
+      const circle = document.getElementById('breath-circle');
+      const phaseText = document.getElementById('breath-phase-text');
+      const timerText = document.getElementById('breath-timer-text');
+      const guideText = document.getElementById('breath-guide-text');
+      const cyclesEl = document.getElementById('breath-cycles-count');
+      const btn = document.getElementById('breath-toggle-btn');
+
+      if (circle) {
+        circle.style.transitionDuration = '0.6s';
+        circle.style.transform = 'scale(1)';
+        circle.className = 'breath-circle w-28 h-28 rounded-full bg-sage-200/80 flex flex-col items-center justify-center text-center shadow-inner';
+      }
+      if (phaseText) phaseText.textContent = 'Sẵn sàng';
+      if (timerText) timerText.textContent = '—';
+      if (guideText) guideText.textContent = 'Nhấn "Bắt đầu thở" và thả lỏng đôi vai của bạn.';
+      if (cyclesEl) cyclesEl.textContent = '0';
+      if (btn) btn.textContent = 'Bắt đầu thở';
+    }
+
+    function runBreathPhase(phase) {
+      if (!breathState.running) return;
+      clearInterval(breathState.timerId);
+
+      const durations = getBreathDurations();
+      let duration = durations[phase];
+
+      // Nếu hold = 0 thì chuyển thẳng sang exhale
+      if (phase === 'hold' && duration === 0) {
+        runBreathPhase('exhale');
+        return;
+      }
+
+      breathState.phase = phase;
+      breathState.secondsLeft = duration;
+
+      const circle = document.getElementById('breath-circle');
+      const phaseText = document.getElementById('breath-phase-text');
+      const timerText = document.getElementById('breath-timer-text');
+      const guideText = document.getElementById('breath-guide-text');
+
+      if (circle) {
+        circle.style.transitionDuration = `${duration}s`;
+        if (phase === 'inhale') {
+          circle.style.transform = 'scale(1.42)';
+          circle.classList.remove('bg-sage-200/80');
+          circle.classList.add('bg-sage-300/80');
+        } else if (phase === 'hold') {
+          circle.style.transform = 'scale(1.42)';
+        } else if (phase === 'exhale') {
+          circle.style.transform = 'scale(0.95)';
+          circle.classList.remove('bg-sage-300/80');
+          circle.classList.add('bg-sage-200/80');
+        }
+      }
+
+      const labels = {
+        inhale: { title: 'Hít vào bụng', guide: 'Hít chậm bằng mũi, cảm nhận bụng phồng lên nhẹ nhàng...' },
+        hold: { title: 'Giữ nhẹ', guide: 'Giữ hơi thật thoải mái, không gồng cứng cơ thể...' },
+        exhale: { title: 'Thở ra thả lỏng', guide: 'Thở ra từ từ, thả lỏng vai, hàm và toàn bộ cơ bắp...' }
+      };
+
+      if (phaseText) phaseText.textContent = labels[phase].title;
+      if (guideText) guideText.textContent = labels[phase].guide;
+      if (timerText) timerText.textContent = `${breathState.secondsLeft}s`;
+
+      breathState.timerId = setInterval(() => {
+        breathState.secondsLeft -= 1;
+        if (breathState.secondsLeft > 0) {
+          if (timerText) timerText.textContent = `${breathState.secondsLeft}s`;
+        } else {
+          clearInterval(breathState.timerId);
+          if (phase === 'inhale') runBreathPhase('hold');
+          else if (phase === 'hold') runBreathPhase('exhale');
+          else if (phase === 'exhale') {
+            breathState.cycles += 1;
+            const cyclesEl = document.getElementById('breath-cycles-count');
+            if (cyclesEl) cyclesEl.textContent = String(breathState.cycles);
+            runBreathPhase('inhale');
+          }
+        }
+      }, 1000);
+    }
+
+    function selectAttitude(id) {
+      selectedAttitude = id;
+      renderCurrentView();
+    }
+
+    function evaluateCompass(type) {
+      const input = document.getElementById('compass-input');
+      const resultEl = document.getElementById('compass-result');
+      const concern = input ? input.value.trim() : '';
+      const prefix = concern ? `<div class="text-xs text-muted mb-1.5">Điều đang bận tâm: “${escapeHTML(concern)}”</div>` : '';
+
+      const responses = {
+        mine: `
+          ${prefix}
+          <strong class="text-sage-600">🌿 Đây là Việc của mình:</strong> Bạn hoàn toàn có thể chủ động từng bước nhỏ (chăm sóc thân – tâm, làm tốt phần việc hiện tại). Hãy chọn 1 hành động nhỏ nhất làm được ngay bây giờ và dừng suy diễn thêm.
+        `,
+        others: `
+          ${prefix}
+          <strong class="text-ink">☁️ Đây là Việc của người khác:</strong> Suy nghĩ, thái độ hay đánh giá của họ nằm ngoài tầm kiểm soát của bạn. Càng cố kiểm soát càng kiệt sức. Hãy nhẹ nhàng trả nó về cho họ và quay về chăm sóc sự bình an của chính mình.
+        `,
+        heaven: `
+          ${prefix}
+          <strong class="text-ink">🌊 Đây là Việc của Trời (Vô thường):</strong> Sinh – lão – bệnh – tử, thời tiết, hay những biến cố bất ngờ là quy luật tự nhiên. Sự an yên đến từ nội tâm mềm mại biết thuận theo và chấp nhận vô điều kiện.
+        `
+      };
+
+      resultEl.innerHTML = responses[type];
+      resultEl.classList.remove('hidden');
+    }
+
+    /*************************************************************************
+     * 8. MỤC 4: TỦ SÁCH & TƯ DUY MỚI
+     *************************************************************************/
+    function renderBooksView() {
+      const statusOptions = [
+        { val: 'unread', label: 'Chưa đọc' },
+        { val: 'reading', label: 'Đang đọc' },
+        { val: 'done', label: 'Đã đọc' }
+      ];
+
+      return `
+        <div class="space-y-6 fade-in-soft">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-wider text-sage-500">Nền tảng trí tuệ</p>
+            <h2 class="text-2xl font-semibold text-ink mt-1">Tủ Sách & Tư Duy Mới</h2>
+            <p class="text-sm text-muted mt-1">Kiến thức chính thống từ sách là nền tảng bền vững nhất để xây dựng phiên bản mới.</p>
+          </div>
+
+          <!-- Danh sách 6 cuốn sách -->
+          <div class="space-y-3.5">
+            ${BOOKS_LIST.map((book, index) => {
+              const bData = appData.books[book.id] || { status: 'unread', note: '' };
+              return `
+                <div class="bg-white border border-sand-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                    <div>
+                      <h3 class="text-sm sm:text-base font-semibold text-ink">${index + 1}. ${book.title}</h3>
+                      <p class="text-xs text-muted mt-0.5">${book.author}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 self-start sm:self-auto">
+                      ${statusOptions.map(opt => {
+                        const active = bData.status === opt.val;
+                        return `
+                          <button
+                            onclick="setBookStatus('${book.id}', '${opt.val}')"
+                            class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                              active
+                                ? 'bg-sage-500 text-white'
+                                : 'bg-sand-100 text-muted hover:bg-sand-200'
+                            }"
+                          >${opt.label}</button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                  <textarea
+                    rows="2"
+                    oninput="setBookNote('${book.id}', this.value)"
+                    placeholder="Ghi lại 1 bài học tâm đắc nhất từ cuốn sách này..."
+                    class="w-full bg-cream/70 border border-sand-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:bg-white focus:border-sage-400 focus:ring-2 focus:ring-sage-100"
+                  >${escapeHTML(bData.note)}</textarea>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- 2 Hiểu lầm cần tránh (Accordion) -->
+          <div class="pt-2">
+            <h3 class="text-base font-semibold text-ink mb-3">2 Hiểu Lầm Cần Tránh Trên Hành Trình</h3>
+            <div class="space-y-3">
+              ${MISCONCEPTIONS.map(m => {
+                const isOpen = !!openAccordions[m.id];
+                return `
+                  <div class="bg-white border border-sand-200/80 rounded-2xl overflow-hidden">
+                    <button
+                      onclick="toggleAccordion('${m.id}')"
+                      class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-cream/50 transition-colors"
+                    >
+                      <span class="text-sm font-semibold text-ink">${m.title}</span>
+                      <svg class="w-4 h-4 text-muted shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                      </svg>
+                    </button>
+                    ${isOpen ? `
+                      <div class="px-5 pb-5 pt-1 space-y-3 border-t border-sand-100 text-xs sm:text-sm leading-relaxed">
+                        <div class="bg-sand-50 rounded-xl p-3.5 text-muted">
+                          <strong class="text-ink">Cách hiểu dễ mắc phải:</strong> ${m.wrong}
+                        </div>
+                        <div class="bg-sage-50 rounded-xl p-3.5 text-ink border border-sage-100">
+                          <strong class="text-sage-600">Cách hiểu đúng:</strong> ${m.right}
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setBookStatus(bookId, status) {
+      if (!appData.books[bookId]) appData.books[bookId] = { status: 'unread', note: '' };
+      appData.books[bookId].status = status;
+      saveData();
+      renderCurrentView();
+    }
+
+    function setBookNote(bookId, note) {
+      if (!appData.books[bookId]) appData.books[bookId] = { status: 'unread', note: '' };
+      appData.books[bookId].note = note;
+      saveData();
+    }
+
+    function toggleAccordion(id) {
+      openAccordions[id] = !openAccordions[id];
+      renderCurrentView();
+    }
+
+    /*************************************************************************
+     * 9. MỤC 5: NHẬT KÝ & HÀNH TRÌNH (KÈM SAO LƯU / XUẤT DỮ LIỆU)
+     *************************************************************************/
+    function renderJournalView() {
+      // Lọc các ngày có dữ liệu thực sự
+      const allDates = Object.keys(appData.entries)
+        .filter(dateStr => {
+          const e = appData.entries[dateStr];
+          const hasAnswers = e.answers && Object.values(e.answers).some(v => v && v.trim() !== '');
+          const hasHabits = e.habits && Object.values(e.habits).some(Boolean);
+          return hasAnswers || hasHabits || e.mood;
+        })
+        .sort((a, b) => b.localeCompare(a));
+
+      const totalDays = allDates.length;
+      const totalWins = allDates.filter(d => appData.entries[d].answers?.q9?.trim()).length;
+
+      const filteredDates = journalFilter === 'wins'
+        ? allDates.filter(d => appData.entries[d].answers?.q9?.trim())
+        : allDates;
+
+      const moodLabels = {
+        gentle: '🌿 Nhẹ nhàng',
+        normal: '☁️ Bình thường',
+        zigzag: '🌊 Hơi zig-zag — vẫn ổn thôi'
+      };
+
+      return `
+        <div class="space-y-6 fade-in-soft">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-sage-500">Nhìn lại chặng đường</p>
+              <h2 class="text-2xl font-semibold text-ink mt-1">Nhật Ký & Hành Trình</h2>
+            </div>
+
+            <!-- Nút sao lưu / xuất / nhập -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="exportTXT()" class="px-3 py-2 rounded-xl bg-white border border-sand-200 hover:bg-sand-50 text-xs font-medium text-ink transition-colors shadow-sm">
+                Xuất bản đọc (.TXT)
+              </button>
+              <button onclick="exportJSON()" class="px-3 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-xs font-medium text-white transition-colors shadow-sm">
+                Sao lưu (.JSON)
+              </button>
+              <button onclick="triggerImportJSON()" class="px-3 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-xs font-medium text-ink transition-colors">
+                Khôi phục
+              </button>
+            </div>
+          </div>
+
+          <!-- Thống kê nhẹ nhàng -->
+          <div class="grid grid-cols-2 gap-3.5">
+            <div class="bg-white border border-sand-200/80 rounded-2xl p-4 sm:p-5">
+              <div class="text-xs text-muted">Tổng số ngày đồng hành</div>
+              <div class="text-2xl sm:text-3xl font-bold text-sage-600 mt-1">${totalDays}</div>
+            </div>
+            <div class="bg-white border border-sand-200/80 rounded-2xl p-4 sm:p-5">
+              <div class="text-xs text-muted">Chiến thắng nhỏ đã ghi nhận</div>
+              <div class="text-2xl sm:text-3xl font-bold text-sage-600 mt-1">${totalWins}</div>
+            </div>
+          </div>
+
+          <!-- Bộ lọc xem tất cả / chỉ xem Chiến thắng nhỏ -->
+          <div class="flex items-center gap-2">
+            <button
+              onclick="setJournalFilter('all')"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
+                journalFilter === 'all' ? 'bg-sage-500 text-white' : 'bg-white border border-sand-200 text-muted hover:text-ink'
+              }"
+            >
+              Tất cả nhật ký (${totalDays})
+            </button>
+            <button
+              onclick="setJournalFilter('wins')"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
+                journalFilter === 'wins' ? 'bg-sage-500 text-white' : 'bg-white border border-sand-200 text-muted hover:text-ink'
+              }"
+            >
+              ✨ Chỉ xem Chiến thắng nhỏ (${totalWins})
+            </button>
+          </div>
+
+          <!-- Danh sách ngày -->
+          ${filteredDates.length === 0 ? `
+            <div class="bg-white border border-sand-200/80 rounded-2xl p-8 text-center">
+              <p class="text-sm text-muted">Chưa có ghi chép nào ở mục này. Hãy bắt đầu viết những dòng đầu tiên ở mục <strong>Hôm Nay</strong> nhé.</p>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              ${filteredDates.map(dateStr => {
+                const e = appData.entries[dateStr];
+                const winText = e.answers?.q9?.trim() || '';
+                const habitCount = HABITS_LIST.filter(h => e.habits?.[h.id]).length;
+                const answeredCount = Object.values(e.answers || {}).filter(v => v && v.trim() !== '').length;
+
+                return `
+                  <div class="bg-white border border-sand-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <div class="flex items-center gap-2.5">
+                        <span class="text-sm font-semibold text-ink">${formatDateVN(dateStr)}</span>
+                        ${e.mood ? `<span class="text-xs px-2.5 py-0.5 rounded-full bg-sand-100 text-ink">${moodLabels[e.mood] || ''}</span>` : ''}
+                      </div>
+                      <button
+                        onclick="openDateInToday('${dateStr}')"
+                        class="text-xs font-medium text-sage-600 hover:underline"
+                      >
+                        Xem / Chỉnh sửa →
+                      </button>
+                    </div>
+
+                    ${winText ? `
+                      <div class="bg-sage-50/90 border border-sage-200/70 rounded-xl p-3.5 mb-3">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600 mb-1">✨ Chiến thắng nhỏ hôm đó</div>
+                        <p class="text-sm text-ink leading-relaxed whitespace-pre-line">${escapeHTML(winText)}</p>
+                      </div>
+                    ` : ''}
+
+                    <div class="flex items-center gap-4 text-xs text-muted">
+                      <span>📝 Đã trả lời ${answeredCount}/9 câu tự vấn</span>
+                      <span>🌿 ${habitCount}/${HABITS_LIST.length} thói quen</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setJournalFilter(filter) {
+      journalFilter = filter;
+      renderCurrentView();
+    }
+
+    function openDateInToday(dateStr) {
+      selectedDate = dateStr;
+      switchView('today');
+    }
+
+    /*************************************************************************
+     * 10. XUẤT & NHẬP DỮ LIỆU (JSON & TXT)
+     *************************************************************************/
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJSON() {
+      const filename = `hanh-trinh-phien-ban-moi-${getTodayStr()}.json`;
+      downloadFile(JSON.stringify(appData, null, 2), filename, 'application/json');
+      showToast('Đã tải tệp sao lưu JSON');
+    }
+
+    function exportTXT() {
+      const allDates = Object.keys(appData.entries).sort((a, b) => b.localeCompare(a));
+      let lines = [
+        'HÀNH TRÌNH PHIÊN BẢN MỚI — NHẬT KÝ RÈN LUYỆN THÂN · TÂM · TRÍ',
+        `Ngày xuất: ${formatDateVN(getTodayStr())}`,
+        '============================================================\n'
+      ];
+
+      const allQ = [...QUESTIONS.morning, ...QUESTIONS.day, ...QUESTIONS.evening];
+
+      allDates.forEach(dateStr => {
+        const e = appData.entries[dateStr];
+        const answered = allQ.filter(q => e.answers?.[q.id]?.trim());
+        const habitCount = HABITS_LIST.filter(h => e.habits?.[h.id]).length;
+        if (answered.length === 0 && habitCount === 0 && !e.mood) return;
+
+        lines.push(`NGÀY ${formatDateVN(dateStr)} (Thói quen: ${habitCount}/${HABITS_LIST.length})`);
+        lines.push('------------------------------------------------------------');
+        answered.forEach(q => {
+          lines.push(`[${q.tag}] ${q.text}`);
+          lines.push(`-> ${e.answers[q.id].trim()}\n`);
+        });
+        lines.push('\n');
+      });
+
+      const filename = `nhat-ky-hanh-trinh-${getTodayStr()}.txt`;
+      downloadFile(lines.join('\n'), filename, 'text/plain;charset=utf-8');
+      showToast('Đã xuất bản đọc TXT');
+    }
+
+    function triggerImportJSON() {
+      const input = document.getElementById('import-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('import-file-input').addEventListener('change', function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || typeof imported !== 'object' || !imported.entries) {
+            throw new Error('Cấu trúc tệp không hợp lệ');
+          }
+          appData = {
+            ...getDefaultData(),
+            ...imported
+          };
+          saveData();
+          renderCurrentView();
+          showToast('Đã khôi phục dữ liệu thành công!');
+        } catch (err) {
+          console.error(err);
+          showToast('Tệp sao lưu không hợp lệ.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    /*************************************************************************
+     * 11. KHỞI CHẠY ỨNG DỤNG
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNavigation();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
